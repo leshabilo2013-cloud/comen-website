@@ -34,7 +34,7 @@ const contactDetails = [
 
 export default function ContactsPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
       <PageHero
         title="Контакти"
         description="Зв'яжіться з нами для консультації або обговорення вашого проекту"
@@ -45,7 +45,7 @@ export default function ContactsPage() {
       />
 
       <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
+        <div className="mx-auto max-w-6xl px-5">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
               <h2 className="text-2xl md:text-3xl font-bold mb-8">Контактна інформація</h2>
@@ -53,9 +53,9 @@ export default function ContactsPage() {
                 {contactDetails.map((item, index) => {
                   const Icon = item.icon
                   return (
-                    <div key={index} className="p-6 rounded-xl border bg-card text-card-foreground shadow-sm">
-                      <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
-                        <Icon className="w-5 h-5" />
+                    <div key={index} className="p-6 rounded-md border border-yellow-200 bg-card text-card-foreground shadow-sm">
+                      <div className="w-10 h-10 rounded-sm bg-yellow-100 text-yellow-700 flex items-center justify-center mb-4">
+                        <Icon className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-2">
                         {item.tag}
@@ -77,6 +77,6 @@ export default function ContactsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
