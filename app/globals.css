@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 @theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -16,32 +20,82 @@
   --color-ring: var(--ring);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
 }
 
 :root {
-  --primary: lab(58% -18 -35);
-  --primary-foreground: #ffffff;
-  --ring: lab(58% -18 -35);
-  --chart-1: lab(58% -18 -35);
-  --chart-2: lab(72% -15 -22);
-  --accent: lab(74% -16 -14);
-  --accent-foreground: #0f172a;
+  --primary: #facc15;
+  --primary-foreground: #111111;
+  --ring: #facc15;
+  --chart-1: #facc15;
+  --chart-2: #fef3c7;
+  --accent: #facc15;
+  --accent-foreground: #111111;
 
-  --background: lab(98% -2 -4);
-  --foreground: lab(18% -2 -10);
+  --background: #f7f7f5;
+  --foreground: #111111;
 
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #111111;
 
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #111111;
 
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
+  --muted: #f5f5f4;
+  --muted-foreground: #4b5563;
 
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
 
-  --border: lab(88% -2 -4);
-  --input: lab(88% -2 -4);
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+
+  --ink: #111111;
+  --ink-foreground: #f9fafb;
+
+  --radius: 0.5rem;
+}
+
+@layer base {
+  html {
+    background: var(--background);
+    color: var(--foreground);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
